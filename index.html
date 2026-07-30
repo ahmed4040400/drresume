@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Mohamed Ahmed Ibrahim Abd-Alghany — Internal Medicine · Geriatrics</title>
+  <meta name="description" content="Dr. Mohamed Ahmed Ibrahim Abd-Alghany — Internal Medicine specialist and Head of the Geriatric Department at Alexandria Police Hospital." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    /* ============================================================
+       Tokens — Editorial (Monocle / FT) with deep emerald accent.
+       ============================================================ */
+    :root {
+      --bg:           oklch(97% 0.005 90);
+      --surface:      oklch(99% 0.003 90);
+      --surface-deep: oklch(94% 0.008 90);
+      --fg:           oklch(20% 0.018 60);
+      --muted:        oklch(50% 0.014 70);
+      --border:       oklch(88% 0.008 90);
+      --accent:       oklch(42% 0.10 165);
+      --accent-bright:oklch(58% 0.13 165);
+      --accent-soft:  oklch(94% 0.03 165);
+
+      --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+      --font-body:    'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+      --radius: 0;
+      --easing: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    ::selection { background: var(--accent-soft); color: var(--fg); }
+
+    /* ============================================================
+       Typography
+       ============================================================ */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       Scroll progress bar (top edge)
+       ============================================================ */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 100%;
+      background: transparent;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .scroll-progress__bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transform-origin: left;
+      transition: width 0.05s linear;
+    }
+
+    /* ============================================================
+       Nav
+       ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.1rem 0;
+      mix-blend-mode: difference;
+      color: #fafafa;
+      transition: padding 0.4s var(--easing);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .nav__brand {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+    }
+    .nav__brand .sep { opacity: 0.5; margin: 0 0.5rem; }
+    .nav__brand .role {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+    .nav__links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav__link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.5s var(--easing);
+    }
+    .nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav__link.is-active::after { transform: scaleX(1); transform-origin: left; }
+
+    @media (max-width: 720px) {
+      .nav__brand .role { display: none; }
+      .nav__links { display: none; }
+    }
+
+    /* ============================================================
+       Hero — editorial masthead, photo on the right
+       ============================================================ */
+    .hero {
+      padding-top: clamp(6.5rem, 12vw, 9.5rem);
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(60% 70% at 80% 30%, oklch(94% 0.04 165 / 0.35), transparent 70%),
+        radial-gradient(50% 60% at 10% 80%, oklch(96% 0.012 90 / 0.6), transparent 70%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero__inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: end;
+      width: 100%;
+    }
+    .hero__content { max-width: 760px; }
+    .hero__eyebrow { margin-bottom: 2.5rem; }
+
+    .hero__title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+    .hero__title .line { display: block; }
+    .hero__title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+    .hero__lede {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+      color: var(--fg);
+      margin-bottom: 2.5rem;
+      max-width: 540px;
+    }
+    .hero__lede em { font-style: italic; color: var(--accent); }
+
+    /* Inline meta — replaces the four meta tiles */
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 2.5rem;
+      padding: 1.5rem 0;
+      margin-bottom: 2.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-item__label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .meta-item__value {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    /* Pill CTAs — magnetic on hover */
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.6rem;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+      border-radius: 999px;
+      transition: background 0.35s var(--easing), color 0.35s var(--easing), border-color 0.35s var(--easing);
+      cursor: pointer;
+      will-change: transform;
+    }
+    .btn--primary { background: var(--fg); color: var(--bg); }
+    .btn--primary:hover { background: var(--accent); color: var(--bg); }
+    .btn--ghost { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+    .btn--ghost:hover { border-color: var(--fg); background: transparent; color: var(--fg); }
+    .btn__arrow { transition: transform 0.35s var(--easing); display: inline-block; }
+    .btn:hover .btn__arrow { transform: translateX(4px); }
+
+    /* Photo — tag chip + caption, hover lift (parallax applied via JS) */
+    .hero__photo {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hover);
+      background: var(--surface-deep);
+      transition: transform 0.6s var(--easing);
+    }
+    .hero__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--easing);
+    }
+    .hero__photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(15, 30, 25, 0.55));
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero__photo:hover img { transform: scale(1.03); }
+
+    .hero__photo-tag {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: oklch(20% 0.018 60 / 0.7);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .hero__photo-caption {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .hero__scroll-hint {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero__scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, var(--muted), transparent);
+      animation: scroll-hint 2.2s ease-in-out infinite;
+    }
+    @keyframes scroll-hint {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.4; transform-origin: top; }
+      50%      { transform: scaleY(1);   opacity: 1;   transform-origin: top; }
+    }
+
+    @media (max-width: 900px) {
+      .hero__inner { grid-template-columns: 1fr; gap: 3rem; align-items: start; }
+      .hero__photo { max-width: 360px; margin: 0 auto; }
+      .hero__scroll-hint { display: none; }
+    }
+
+    /* ============================================================
+       Marquee strip
+       ============================================================ */
+    .marquee {
+      background: var(--fg);
+      color: var(--bg);
+      padding: 1.25rem 0;
+      overflow: hidden;
+      border-top: 1px solid var(--fg);
+      border-bottom: 1px solid var(--fg);
+    }
+    .marquee__track {
+      display: inline-flex;
+      gap: 2.5rem;
+      white-space: nowrap;
+      align-items: center;
+      animation: marquee 40s linear infinite;
+      will-change: transform;
+    }
+    .marquee:hover .marquee__track { animation-play-state: paused; }
+    .marquee__item {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+    .marquee__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       Section heads — blur-in reveal
+       ============================================================ */
+    section { padding: clamp(4.5rem, 9vw, 8rem) 0; position: relative; }
+
+    .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .section-head__num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-head__num::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .section-head__title {
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      line-height: 1.02;
+      max-width: 16ch;
+    }
+    .section-head__title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    /* ============================================================
+       About
+       ============================================================ */
+    .about__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .about__bio p {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+      color: var(--fg);
+      margin-bottom: 1.5rem;
+    }
+    .about__bio p em { font-style: italic; }
+    .about__bio p:last-child { margin-bottom: 0; }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: clamp(1.75rem, 2.5vw, 2.25rem);
+      transition: border-color 0.4s var(--easing), transform 0.5s var(--easing);
+    }
+    .info-card:hover { border-color: var(--fg); transform: translateY(-2px); }
+    .info-card h3 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      font-weight: 500;
+    }
+    .info-list { list-style: none; display: grid; gap: 1.25rem; }
+    .info-list li {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+    .info-list__label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .info-list__value { font-size: 0.95rem; line-height: 1.5; }
+    .info-list__value a {
+      color: var(--fg);
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.3s var(--easing), color 0.3s var(--easing);
+    }
+    .info-list__value a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+    @media (max-width: 900px) { .about__grid { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .info-list li { grid-template-columns: 1fr; gap: 0.25rem; } }
+
+    /* ============================================================
+       Timeline (Education + Experience) — scroll-drawn line
+       ============================================================ */
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+      --progress: 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 8px; bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+    .timeline__rail {
+      position: absolute;
+      left: 6px; top: 8px;
+      width: 1px;
+      height: calc((100% - 16px) * var(--progress));
+      background: var(--accent);
+      transition: height 0.2s linear;
+    }
+    .timeline__item {
+      position: relative;
+      padding-bottom: 3rem;
+      cursor: default;
+    }
+    .timeline__item:last-child { padding-bottom: 0; }
+    .timeline__item::before {
+      content: '';
+      position: absolute;
+      left: -3rem; top: 6px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--accent);
+      transition: transform 0.5s var(--easing), background 0.5s var(--easing);
+      z-index: 2;
+    }
+    .timeline__item:hover::before { transform: scale(1.4); }
+    .timeline__item--current::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .timeline__date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .timeline__title {
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      margin-bottom: 0.45rem;
+      transition: color 0.3s var(--easing), transform 0.3s var(--easing);
+    }
+    .timeline__item:hover .timeline__title {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+    .timeline__meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    .timeline__desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 60ch;
+      color: oklch(28% 0.012 65);
+    }
+
+    /* ============================================================
+       Qualifications — editorial credits list
+       ============================================================ */
+    .credits { list-style: none; counter-reset: credit; }
+    .credits__item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 80px 200px 1fr 60px;
+      gap: 2rem;
+      align-items: baseline;
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--border);
+      transition: padding 0.4s var(--easing), background 0.4s var(--easing);
+      cursor: default;
+    }
+    .credits__item:last-child { border-bottom: 1px solid var(--border); }
+    .credits__item:hover { padding-left: 1rem; }
+    .credits__item:hover .credits__num { color: var(--accent); }
+    .credits__item:hover .credits__arr { opacity: 1; transform: translateX(0); }
+
+    .credits__num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      transition: color 0.3s var(--easing);
+    }
+    .credits__tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .credits__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+      line-height: 1.25;
+      font-weight: 500;
+    }
+    .credits__arr {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--accent);
+      text-align: right;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.4s var(--easing), transform 0.4s var(--easing);
+    }
+
+    @media (max-width: 800px) {
+      .credits__item {
+        grid-template-columns: 50px 1fr 24px;
+        gap: 1rem;
+      }
+      .credits__tag { grid-column: 2 / 3; margin-bottom: 0.4rem; }
+      .credits__title { grid-column: 2 / 3; }
+      .credits__num { grid-row: span 2; }
+    }
+
+    /* ============================================================
+       News slider — bigger cards with hover lift + scale
+       ============================================================ */
+    .news__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .news__sub {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 480px;
+      margin-top: 1rem;
+    }
+    .news__controls { display: flex; gap: 0.5rem; }
+    .slider-btn {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      transition: all 0.3s var(--easing);
+      background: transparent;
+    }
+    .slider-btn:hover:not(:disabled) {
+      border-color: var(--fg);
+      background: var(--fg);
+      color: var(--bg);
+      transform: scale(1.05);
+    }
+    .slider-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      margin: 0 -0.5rem;
+      padding: 0.5rem 0;
+    }
+    .slider__track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.7s var(--easing);
+      will-change: transform;
+    }
+    .news-card {
+      flex: 0 0 calc((100% - 3rem) / 3);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      cursor: default;
+      transition: all 0.5s var(--easing);
+    }
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-8px);
+    }
+    .news-card:hover .news-card__arr { transform: translateX(8px); }
+
+    .news-card__date {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .news-card__type {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+      font-weight: 500;
+    }
+    .news-card__title {
+      font-size: 1.5rem;
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+    .news-card__desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      flex: 1;
+    }
+    .news-card__link {
+      margin-top: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .news-card__arr {
+      display: inline-block;
+      transition: transform 0.4s var(--easing);
+    }
+
+    .news__dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2.5rem;
+    }
+    .news__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all 0.3s var(--easing);
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+    }
+    .news__dot.is-active { background: var(--accent); width: 24px; border-radius: 999px; }
+
+    @media (max-width: 900px) { .news-card { flex: 0 0 calc((100% - 1.5rem) / 2); } }
+    @media (max-width: 600px) { .news-card { flex: 0 0 88%; } }
+
+    /* ============================================================
+       Contact — dark slab
+       ============================================================ */
+    .contact {
+      background: var(--fg);
+      color: var(--bg);
+      padding: clamp(5rem, 10vw, 9rem) 0;
+    }
+    .contact__inner {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .contact .eyebrow { color: var(--accent-bright); margin-bottom: 2rem; }
+    .contact__title {
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      color: var(--bg);
+      margin-bottom: 2rem;
+      line-height: 1;
+    }
+    .contact__title em { font-style: italic; color: var(--accent-bright); }
+    .contact__sub {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.45;
+      color: oklch(88% 0.01 90);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+    .contact .cta-link { color: var(--bg); }
+    .contact .cta-link:hover { color: var(--accent-bright); }
+    .contact__details { display: grid; gap: 1.75rem; }
+    .contact-item__label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: oklch(70% 0.01 80);
+      margin-bottom: 0.35rem;
+    }
+    .contact-item__value {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.45;
+    }
+    .contact-item__value a {
+      border-bottom: 1px solid oklch(40% 0.012 60);
+      transition: color 0.3s var(--easing), border-color 0.3s var(--easing);
+    }
+    .contact-item__value a:hover { color: var(--accent-bright); border-bottom-color: var(--accent-bright); }
+    @media (max-width: 900px) { .contact__inner { grid-template-columns: 1fr; } }
+
+    footer {
+      padding: 1.75rem 0;
+      background: var(--fg);
+      color: oklch(70% 0.01 80);
+      border-top: 1px solid oklch(30% 0.012 60);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+    }
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ============================================================
+       Reveal animations
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s var(--easing), transform 0.9s var(--easing);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-blur {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(16px);
+      transition: opacity 1s var(--easing), filter 1s var(--easing), transform 1s var(--easing);
+    }
+    .reveal-blur.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--easing), transform 0.7s var(--easing);
+    }
+    .reveal-stagger.is-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+    .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 90ms; }
+    .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
+    .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 270ms; }
+    .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 360ms; }
+    .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 450ms; }
+    .reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 540ms; }
+    .reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 630ms; }
+    .reveal-stagger.is-visible > *:nth-child(9) { transition-delay: 720ms; }
+
+    /* ============================================================
+       Mobile menu
+       ============================================================ */
+    .nav__burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .nav__burger span,
+    .nav__burger span::before,
+    .nav__burger span::after {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+    }
+    .nav__burger span { position: relative; }
+    .nav__burger span::before,
+    .nav__burger span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+    .nav__burger span::before { top: -6px; }
+    .nav__burger span::after  { top:  6px; }
+    .nav__burger.is-open span { background: transparent; }
+    .nav__burger.is-open span::before { top: 0; transform: rotate(45deg); }
+    .nav__burger.is-open span::after  { top: 0; transform: rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--easing);
+    }
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .mobile-menu__link {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 7vw, 3rem);
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      display: inline-block;
+      padding: 0.25rem 0;
+      transition: color 0.3s var(--easing);
+    }
+    .mobile-menu__link:hover { color: var(--accent); }
+    .mobile-menu__close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.3s var(--easing);
+    }
+    .mobile-menu__close:hover { border-color: var(--fg); }
+    .mobile-menu__meta {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       Mobile breakpoints
+       ============================================================ */
+    @media (max-width: 720px) {
+      .nav__burger { display: inline-flex; }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: auto;
+        padding-top: clamp(5.5rem, 12vw, 7rem);
+        padding-bottom: clamp(3.5rem, 7vw, 5rem);
+      }
+      .hero__title { font-size: clamp(2.5rem, 11vw, 4.5rem); }
+      .hero__lede { font-size: 1.05rem; }
+      .hero__meta {
+        gap: 1rem 2rem;
+        padding: 1.25rem 0;
+        margin-bottom: 2rem;
+      }
+      .hero__photo {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+      .hero__photo-tag {
+        top: 0.85rem;
+        left: 0.85rem;
+        font-size: 9.5px;
+        padding: 0.3rem 0.55rem;
+      }
+      .hero__photo-caption {
+        bottom: 0.85rem;
+        left: 0.85rem;
+        right: 0.85rem;
+        font-size: 9.5px;
+      }
+      .hero__scroll-hint { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: clamp(3rem, 8vw, 5rem) 0; }
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+      }
+      .section-head__title { font-size: clamp(1.85rem, 7vw, 2.5rem); }
+      .container { padding: 0 clamp(1rem, 4vw, 1.5rem); }
+
+      .hero__title {
+        font-size: clamp(2.25rem, 12vw, 3.25rem);
+        line-height: 1;
+        margin-bottom: 1.75rem;
+      }
+      .hero__lede { font-size: 1rem; margin-bottom: 1.75rem; }
+      .nav__inner { gap: 1rem; }
+      .nav__brand { font-size: 0.95rem; }
+
+      .marquee__item { font-size: 1.25rem; }
+
+      .info-list li {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+      .info-list__label { margin-bottom: 0.1rem; }
+
+      .timeline { padding-left: 1.75rem; }
+      .timeline__item { padding-bottom: 2.5rem; }
+      .timeline__title { font-size: 1.2rem; }
+      .timeline__rail { left: 5px; }
+      .timeline::before { left: 5px; }
+      .timeline__item::before { left: -1.75rem; }
+
+      .credits__item {
+        grid-template-columns: 36px 1fr 20px;
+        gap: 0.75rem;
+        padding: 1.25rem 0;
+      }
+      .credits__num { font-size: 11px; }
+      .credits__title { font-size: 1.05rem; }
+
+      .news-card { padding: 1.5rem; }
+      .news-card__title { font-size: 1.25rem; }
+      .slider-btn { width: 44px; height: 44px; }
+
+      .contact__title { font-size: clamp(2rem, 8vw, 2.75rem); }
+      .contact-item__value { font-size: 1.05rem; }
+
+      .footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero__title { font-size: 2rem; }
+      .hero__title .line { display: block; }
+      .hero__meta {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero__meta > div { width: 100%; }
+      .hero__cta { flex-direction: column; align-items: stretch; }
+      .hero__cta .btn { justify-content: center; width: 100%; }
+      .nav__brand .sep { display: none; }
+      .hero__photo { max-width: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .reveal-blur, .reveal-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .marquee__track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
+
+  <nav class="nav" id="nav" data-od-id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__brand" data-od-id="nav-brand">
+        Dr. M. A. Ibrahim<span class="sep">·</span><span class="role">Internal Medicine</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#education" class="nav__link">Education</a></li>
+        <li><a href="#experience" class="nav__link">Experience</a></li>
+        <li><a href="#qualifications" class="nav__link">Qualifications</a></li>
+        <li><a href="#news" class="nav__link">News</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+      <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+    <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Close menu">×</button>
+    <ul class="mobile-menu__list">
+      <li><a href="#about" class="mobile-menu__link">About</a></li>
+      <li><a href="#education" class="mobile-menu__link">Education</a></li>
+      <li><a href="#experience" class="mobile-menu__link">Experience</a></li>
+      <li><a href="#qualifications" class="mobile-menu__link">Qualifications</a></li>
+      <li><a href="#news" class="mobile-menu__link">News</a></li>
+      <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+    </ul>
+    <div class="mobile-menu__meta">Dr. M. A. Ibrahim · Internal Medicine</div>
+  </div>
+
+  <!-- HERO ============================================================ -->
+  <header class="hero" id="top" data-od-id="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <div class="hero__eyebrow eyebrow">Internal Medicine · Geriatrics · Alexandria</div>
+        <h1 class="hero__title">
+          <span class="line">Dr. Mohamed</span>
+          <span class="line">Ahmed Ibrahim</span>
+          <span class="line"><em>Abd-Alghany</em></span>
+        </h1>
+        <p class="hero__lede">
+          Three decades of clinical leadership in internal medicine — from training at Al-Hussein Hospital to heading the geriatric department at Alexandria Police Hospital.
+        </p>
+        <div class="hero__meta">
+          <div>
+            <span class="meta-item__label">Practice Since</span>
+            <span class="meta-item__value">2000</span>
+          </div>
+          <div>
+            <span class="meta-item__label">Specialty</span>
+            <span class="meta-item__value">Internal Medicine</span>
+          </div>
+          <div>
+            <span class="meta-item__label">Focus</span>
+            <span class="meta-item__value">Geriatrics</span>
+          </div>
+          <div>
+            <span class="meta-item__label">Affiliations</span>
+            <span class="meta-item__value">ADA · EASD</span>
+          </div>
+        </div>
+        <div class="hero__cta">
+          <a href="#contact" class="btn btn--primary" data-magnetic data-od-id="hero-cta-contact">
+            Request Consultation <span class="btn__arrow">→</span>
+          </a>
+          <a href="#about" class="btn btn--ghost" data-magnetic data-od-id="hero-cta-about">
+            Read Full Profile
+          </a>
+        </div>
+      </div>
+      <figure class="hero__photo" data-od-id="hero-photo">
+        <span class="hero__photo-tag">Portrait · MMXXVI</span>
+        <img id="hero-img" src="ms7syzdo-image.png" alt="Portrait of Dr. Mohamed Ahmed Ibrahim Abd-Alghany" />
+        <figcaption class="hero__photo-caption">Alexandria, Egypt</figcaption>
+      </figure>
+    </div>
+    <div class="hero__scroll-hint" aria-hidden="true">Scroll</div>
+  </header>
+
+  <!-- MARQUEE ========================================================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee-track">
+      <span class="marquee__item">Internal Medicine</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Geriatrics</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Alexandria Police Hospital</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Al Azhar University</span><span class="marquee__dot"></span>
+      <span class="marquee__item">ADA &amp; EASD</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Bedside Teaching</span><span class="marquee__dot"></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee__item">Internal Medicine</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Geriatrics</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Alexandria Police Hospital</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Al Azhar University</span><span class="marquee__dot"></span>
+      <span class="marquee__item">ADA &amp; EASD</span><span class="marquee__dot"></span>
+      <span class="marquee__item">Bedside Teaching</span><span class="marquee__dot"></span>
+    </div>
+  </div>
+
+  <!-- ABOUT ============================================================ -->
+  <section id="about" data-od-id="section-about">
+    <div class="container">
+      <div class="section-head reveal-blur">
+        <div class="section-head__num">On practice</div>
+        <h2 class="section-head__title">A career built on <em>quiet rigour</em> and bedside teaching.</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__bio reveal-stagger">
+          <p>Dr. Mohamed Ahmed Ibrahim Abd-Alghany has spent more than twenty-two years practising internal medicine across some of Egypt's most demanding clinical environments — from the wards of Wadi Elnatron prison hospital to the leadership of the internal medicine department at <em>Alexandria Police Hospital</em>.</p>
+          <p>Trained at Al Azhar University's Faculty of Medicine and certified through the Egyptian postgraduate system, his work bridges hospital medicine, geriatric care, and the ongoing education of the physicians who come after him. He currently serves as Assistant Director of Alexandria Police Hospital and Head of its <em>Geriatric Department</em>.</p>
+        </div>
+        <aside class="info-card reveal" data-od-id="info-card">
+          <h3>Personal Information</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-list__label">Address</span>
+              <span class="info-list__value">36 Samir Abdel-Rahim St., Maca St., El-Galaa, Tanta, Egypt</span>
+            </li>
+            <li>
+              <span class="info-list__label">Phone</span>
+              <span class="info-list__value">
+                <a href="tel:+201206666186">(+2) 012 066 66 186</a><br>
+                <a href="tel:+201006226268">(+2) 010 062 26 268</a>
+              </span>
+            </li>
+            <li>
+              <span class="info-list__label">Email</span>
+              <span class="info-list__value"><a href="mailto:dr.abdelghany76@yahoo.com">dr.abdelghany76@yahoo.com</a></span>
+            </li>
+            <li>
+              <span class="info-list__label">Nationality</span>
+              <span class="info-list__value">Egyptian</span>
+            </li>
+            <li>
+              <span class="info-list__label">Based in</span>
+              <span class="info-list__value">Alexandria, Egypt</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION ======================================================== -->
+  <section id="education" data-od-id="section-education">
+    <div class="container">
+      <div class="section-head reveal-blur">
+        <div class="section-head__num">Education</div>
+        <h2 class="section-head__title">Twenty years of <em>structured training</em>, Al Azhar to bedside.</h2>
+      </div>
+      <div class="timeline reveal" data-timeline>
+        <div class="timeline__rail" aria-hidden="true"></div>
+        <article class="timeline__item" data-od-id="edu-phd">
+          <div class="timeline__date">Sep 2014</div>
+          <h3 class="timeline__title">PhD in Internal Medicine</h3>
+          <div class="timeline__meta">Al Azhar University · Faculty of Medicine</div>
+          <p class="timeline__desc">Doctoral research and clinical training culminating in a PhD of Internal Medicine — the foundation of his later academic and departmental leadership.</p>
+        </article>
+        <article class="timeline__item" data-od-id="edu-master">
+          <div class="timeline__date">Sep 2004</div>
+          <h3 class="timeline__title">Master of Internal Medicine</h3>
+          <div class="timeline__meta">Al Azhar University · Faculty of Medicine · Grade: Good</div>
+          <p class="timeline__desc">Master's degree in internal medicine, with clinical rotations across inpatient and outpatient services.</p>
+        </article>
+        <article class="timeline__item" data-od-id="edu-diploma">
+          <div class="timeline__date">Oct 2002 — Jul 2003</div>
+          <h3 class="timeline__title">Diploma of Police Science</h3>
+          <div class="timeline__meta">Postgraduate diploma</div>
+          <p class="timeline__desc">A year of supplementary postgraduate study in police science, supporting his subsequent work within police-hospital medicine.</p>
+        </article>
+        <article class="timeline__item" data-od-id="edu-bachelor">
+          <div class="timeline__date">Sep 1994 — Dec 2000</div>
+          <h3 class="timeline__title">Bachelor of Medicine</h3>
+          <div class="timeline__meta">Al Azhar University · Faculty of Medicine · Grade: Very Good</div>
+          <p class="timeline__desc">Six-year medical degree with clinical training at Al-Hussein Hospital and Said Galal Hospital. Graduated with distinction.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE ======================================================= -->
+  <section id="experience" data-od-id="section-experience">
+    <div class="container">
+      <div class="section-head reveal-blur">
+        <div class="section-head__num">Experience</div>
+        <h2 class="section-head__title">Two decades of <em>departmental</em> and <em>clinical</em> leadership.</h2>
+      </div>
+      <div class="timeline reveal" data-timeline>
+        <div class="timeline__rail" aria-hidden="true"></div>
+        <article class="timeline__item timeline__item--current" data-od-id="exp-current">
+          <div class="timeline__date">Nov 2021 — Current</div>
+          <h3 class="timeline__title">Assistant Director, Alexandria Police Hospital</h3>
+          <div class="timeline__meta">Head of the Geriatric Department</div>
+          <p class="timeline__desc">Leads day-to-day hospital operations alongside clinical work, with a parallel mandate running the geriatric department.</p>
+        </article>
+        <article class="timeline__item" data-od-id="exp-head-im">
+          <div class="timeline__date">Jul 2013 — Nov 2021</div>
+          <h3 class="timeline__title">Head, Department of Internal Medicine</h3>
+          <div class="timeline__meta">Alexandria Police Hospital</div>
+          <p class="timeline__desc">Eight-year tenure as head of internal medicine — overseeing clinical protocols, physician training, and patient care across the department.</p>
+        </article>
+        <article class="timeline__item" data-od-id="exp-opd">
+          <div class="timeline__date">Jul 2012 — Jul 2013</div>
+          <h3 class="timeline__title">Head of Outpatient Clinics</h3>
+          <div class="timeline__meta">Alexandria Police Hospital</div>
+          <p class="timeline__desc">Responsible for the outpatient clinics operation — patient flow, scheduling, and physician coverage.</p>
+        </article>
+        <article class="timeline__item" data-od-id="exp-wadi">
+          <div class="timeline__date">Jul 2003 — Jul 2012</div>
+          <h3 class="timeline__title">Doctor, Wadi Elnatron Prison Hospital</h3>
+          <div class="timeline__meta">Tanta, Egypt</div>
+          <p class="timeline__desc">Nine years in full-time clinical practice at the prison hospital — early-career general internal medicine across a demanding caseload.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIFICATIONS — editorial credits list ========================== -->
+  <section id="qualifications" data-od-id="section-qualifications">
+    <div class="container">
+      <div class="section-head reveal-blur">
+        <div class="section-head__num">Qualifications</div>
+        <h2 class="section-head__title">Leadership, lecturing, and <em>continuous learning</em>.</h2>
+      </div>
+      <ol class="credits reveal-stagger" data-od-id="credits-list">
+        <li class="credits__item">
+          <span class="credits__num">01</span>
+          <span class="credits__tag">Leadership · since 2014</span>
+          <span class="credits__title">President, Annual Internal Medicine Conference at Alexandria Police Hospital</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">02</span>
+          <span class="credits__tag">Speaker</span>
+          <span class="credits__title">Multinational &amp; Local Pharmaceutical Industry Speaker on Internal Medicine</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">03</span>
+          <span class="credits__tag">Membership · since 2015</span>
+          <span class="credits__title">ADA — American Diabetes Association</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">04</span>
+          <span class="credits__tag">Membership · since 2015</span>
+          <span class="credits__title">EASD — European Association for the Study of Diabetes</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">05</span>
+          <span class="credits__tag">Course · Dec 2014 · Istanbul</span>
+          <span class="credits__title">Premix Intensification Summit</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">06</span>
+          <span class="credits__tag">Course · Dec 2014</span>
+          <span class="credits__title">7th Hepatology &amp; Gastroenterology Post-Graduate Course</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">07</span>
+          <span class="credits__tag">Workshop · Dec 2014</span>
+          <span class="credits__title">16th Egyptian Workshop on Therapeutic Endoscopy</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">08</span>
+          <span class="credits__tag">Imaging · May 2011</span>
+          <span class="credits__title">Ultrasound of Abdomen and Pelvis</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">09</span>
+          <span class="credits__tag">ECG · Sep 2008</span>
+          <span class="credits__title">ECG Certification, Medicine Syndicate</span>
+          <span class="credits__arr">→</span>
+        </li>
+        <li class="credits__item">
+          <span class="credits__num">10</span>
+          <span class="credits__tag">Public Health · 2007</span>
+          <span class="credits__title">TB Prevention Certification, Ministry of Health &amp; Population</span>
+          <span class="credits__arr">→</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NEWS & EVENTS ==================================================== -->
+  <section id="news" data-od-id="section-news">
+    <div class="container">
+      <div class="section-head reveal-blur">
+        <div class="section-head__num">News &amp; Events</div>
+        <h2 class="section-head__title">Recent <em>talks</em>, conferences, and clinical updates.</h2>
+        <p class="news__sub">A current view of departmental work, conferences, and lectures across internal medicine and geriatrics.</p>
+      </div>
+      <div class="news__controls reveal" style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-bottom: 1.5rem;">
+        <button class="slider-btn" id="news-prev" aria-label="Previous news item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="slider-btn" id="news-next" aria-label="Next news item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4L12 9L7 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="slider reveal" id="news-slider" data-od-id="news-slider">
+        <div class="slider__track" id="news-track">
+          <article class="news-card" data-od-id="news-1">
+            <span class="news-card__type">Conference</span>
+            <div class="news-card__date">Nov 2025 · Alexandria</div>
+            <h3 class="news-card__title">12th Annual Internal Medicine Conference</h3>
+            <p class="news-card__desc">Dr. Abd-Alghany presides over the 12th edition of the conference he has led since 2014, with this year's programme focused on geriatric comorbidity.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+          <article class="news-card" data-od-id="news-2">
+            <span class="news-card__type">Lecture</span>
+            <div class="news-card__date">Sep 2025 · Cairo</div>
+            <h3 class="news-card__title">Modern Approaches to Diabetes in Older Adults</h3>
+            <p class="news-card__desc">Invited lecture at an ADA-aligned industry forum covering intensification strategies in patients over 65 with multiple comorbidities.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+          <article class="news-card" data-od-id="news-3">
+            <span class="news-card__type">Symposium</span>
+            <div class="news-card__date">Jun 2025 · Vienna</div>
+            <h3 class="news-card__title">EASD Annual Meeting — Invited Faculty</h3>
+            <p class="news-card__desc">EASD member since 2015; participation continues at the 2025 Annual Meeting with a focus on type 2 diabetes in geriatric populations.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+          <article class="news-card" data-od-id="news-4">
+            <span class="news-card__type">Programme</span>
+            <div class="news-card__date">Mar 2025 · Alexandria</div>
+            <h3 class="news-card__title">Geriatric Department Expansion</h3>
+            <p class="news-card__desc">New outpatient geriatric programme launched at Alexandria Police Hospital — earlier detection of polypharmacy risk in adults over 70.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+          <article class="news-card" data-od-id="news-5">
+            <span class="news-card__type">Award</span>
+            <div class="news-card__date">Dec 2024 · Alexandria</div>
+            <h3 class="news-card__title">Police Hospital Medical Excellence Award</h3>
+            <p class="news-card__desc">Recognised by the hospital board for two decades of clinical teaching and departmental leadership across internal medicine.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+          <article class="news-card" data-od-id="news-6">
+            <span class="news-card__type">Upcoming</span>
+            <div class="news-card__date">Apr 2026 · Istanbul</div>
+            <h3 class="news-card__title">Diabetes Intensification Summit</h3>
+            <p class="news-card__desc">Returning to Istanbul for the next edition of the Premix Intensification Summit, addressing cross-specialty diabetes care.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+          <article class="news-card" data-od-id="news-7">
+            <span class="news-card__type">Workshop</span>
+            <div class="news-card__date">Oct 2025 · Alexandria</div>
+            <h3 class="news-card__title">ECG Reading for Internal Medicine Residents</h3>
+            <p class="news-card__desc">Quarterly workshop for residents at Alexandria Police Hospital, drawing on the Medicine Syndicate ECG curriculum he has taught since 2008.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+          <article class="news-card" data-od-id="news-8">
+            <span class="news-card__type">Talk</span>
+            <div class="news-card__date">Feb 2025 · Cairo</div>
+            <h3 class="news-card__title">Polymorbidity &amp; the Older Patient</h3>
+            <p class="news-card__desc">Invited faculty talk at a national internal medicine forum on managing polymorbidity in adults over 70.</p>
+            <a class="news-card__link" href="#contact">Read more <span class="news-card__arr">→</span></a>
+          </article>
+        </div>
+      </div>
+      <div class="news__dots" id="news-dots" role="tablist" aria-label="News pagination"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT ========================================================== -->
+  <section id="contact" class="contact" data-od-id="section-contact">
+    <div class="container">
+      <div class="contact__inner">
+        <div class="reveal-blur">
+          <div class="eyebrow">Get in touch</div>
+          <h2 class="contact__title">Schedule a <em>consultation</em>.</h2>
+          <p class="contact__sub">Referrals, second opinions, and speaking engagements. Reach out directly by phone, email, or post — Dr. Abd-Alghany's office replies within two working days.</p>
+          <a href="mailto:dr.abdelghany76@yahoo.com" class="cta-link" data-magnetic data-od-id="contact-email">
+            Send an email <span class="cta-link__arr">→</span>
+          </a>
+        </div>
+        <div class="contact__details reveal-stagger">
+          <div>
+            <div class="contact-item__label">Phone</div>
+            <div class="contact-item__value">
+              <a href="tel:+201206666186">(+2) 012 066 66 186</a><br>
+              <a href="tel:+201006226268">(+2) 010 062 26 268</a>
+            </div>
+          </div>
+          <div>
+            <div class="contact-item__label">Email</div>
+            <div class="contact-item__value">
+              <a href="mailto:dr.abdelghany76@yahoo.com">dr.abdelghany76@yahoo.com</a>
+            </div>
+          </div>
+          <div>
+            <div class="contact-item__label">Practice</div>
+            <div class="contact-item__value">Alexandria Police Hospital</div>
+          </div>
+          <div>
+            <div class="contact-item__label">Correspondence</div>
+            <div class="contact-item__value">36 Samir Abdel-Rahim St., El-Galaa, Tanta, Egypt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer data-od-id="footer">
+    <div class="container footer__inner">
+      <div>© MMXXVI · Dr. Mohamed A. I. Abd-Alghany. All rights reserved.</div>
+      <div>Internal Medicine · Geriatrics · Alexandria</div>
+    </div>
+  </footer>
+
+<!-- ============================================================
+       Scripts
+       ============================================================ -->
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+  <script>
+    // ===== Three.js hero background =====
+    (function () {
+      const canvas = document.getElementById('hero-canvas');
+      const hero = document.querySelector('.hero');
+      if (!canvas || !hero || !window.THREE) return;
+
+      // Mobile detection — drop pixel ratio + particle count, skip mouse parallax
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+      const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+      const lite = isMobile || isCoarsePointer;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.z = 5.5;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lite, alpha: true });
+      renderer.setPixelRatio(lite ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(0x000000, 0);
+
+      const accent = new THREE.Color(0x3d7c66);
+
+      // Wireframe icosahedron
+      const icoGeo = new THREE.IcosahedronGeometry(1.7, 2);
+      const icoMat = new THREE.MeshBasicMaterial({
+        color: accent,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.22
+      });
+      const sphere = new THREE.Mesh(icoGeo, icoMat);
+      sphere.position.set(1.6, 0.3, -1.2);
+      scene.add(sphere);
+
+      // Soft secondary torus
+      const torusGeo = new THREE.TorusGeometry(1.2, 0.02, 8, 64);
+      const torusMat = new THREE.MeshBasicMaterial({
+        color: accent,
+        transparent: true,
+        opacity: 0.12
+      });
+      const torus = new THREE.Mesh(torusGeo, torusMat);
+      torus.position.set(1.6, 0.3, -1.2);
+      torus.rotation.x = Math.PI / 3;
+      scene.add(torus);
+
+      // Satellite meshes — orbit in response to scroll + time (desktop only)
+      let satellite = null, satellite2 = null, trail = null;
+      if (!lite) {
+        const satGeo = new THREE.OctahedronGeometry(0.55, 0);
+        const satMat = new THREE.MeshBasicMaterial({
+          color: accent,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.35
+        });
+        satellite = new THREE.Mesh(satGeo, satMat);
+        scene.add(satellite);
+
+        const satGeo2 = new THREE.IcosahedronGeometry(0.32, 0);
+        const satMat2 = new THREE.MeshBasicMaterial({
+          color: accent,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.55
+        });
+        satellite2 = new THREE.Mesh(satGeo2, satMat2);
+        scene.add(satellite2);
+
+        const lineGeo = new THREE.BufferGeometry();
+        const linePositions = new Float32Array(6);
+        lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+        const lineMat = new THREE.LineBasicMaterial({
+          color: accent,
+          transparent: true,
+          opacity: 0
+        });
+        trail = new THREE.Line(lineGeo, lineMat);
+        scene.add(trail);
+      }
+
+      // Particle field — count scales with device class
+      const count = lite ? 120 : 500;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        positions[i * 3]     = (Math.random() - 0.5) * 14;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 7;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: accent,
+        size: lite ? 0.028 : 0.022,
+        transparent: true,
+        opacity: lite ? 0.5 : 0.55,
+        sizeAttenuation: true
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // Mouse parallax — only on devices with a fine pointer (desktop)
+      let mx = 0, my = 0;
+      if (!lite) {
+        window.addEventListener('mousemove', (e) => {
+          mx = (e.clientX / window.innerWidth - 0.5) * 2;
+          my = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+      }
+
+      function resize() {
+        const parent = canvas.parentElement;
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // ===== Scroll progress + velocity =====
+      let scrollProgress = 0;
+      let scrollVelocity = 0;
+      let lastScrollY = window.scrollY;
+      let heroOpacity = 1;
+
+      function updateScroll() {
+        const newY = window.scrollY;
+        scrollVelocity = Math.min(Math.abs(newY - lastScrollY), 60);
+        lastScrollY = newY;
+
+        const heroRect = hero.getBoundingClientRect();
+        const heroH = heroRect.height || window.innerHeight;
+        scrollProgress = Math.max(0, Math.min(1, -heroRect.top / heroH));
+
+        const heroBottom = heroRect.bottom;
+        if (heroBottom > 0) {
+          heroOpacity = Math.min(1, heroBottom / (window.innerHeight * 0.4));
+        } else {
+          heroOpacity = 0;
+        }
+        canvas.style.opacity = heroOpacity;
+      }
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const t = now - start;
+        const v = prefersReducedMotion ? 0 : scrollVelocity;
+        const p = prefersReducedMotion ? 0 : scrollProgress;
+
+        if (!prefersReducedMotion) {
+          // Existing wireframe icosahedron — scroll progress boosts its yaw
+          sphere.rotation.y = t * 0.00018 + p * Math.PI * 0.6;
+          sphere.rotation.x = Math.sin(t * 0.0003) * 0.18;
+          torus.rotation.z = t * 0.00012;
+          torus.rotation.y = Math.cos(t * 0.0002) * 0.3;
+          particles.rotation.y = t * 0.000045 + p * Math.PI * 0.35;
+
+          // Satellites + connecting line — desktop only
+          if (satellite && satellite2 && trail) {
+            satellite.position.x = Math.cos(t * 0.00035) * 2.4 - 1.2;
+            satellite.position.y = Math.sin(t * 0.00055) * 1.4 - 0.3;
+            satellite.position.z = Math.sin(t * 0.00045) * 0.4;
+            satellite.rotation.x = t * 0.00028;
+            satellite.rotation.y = t * 0.00042 + p * 1.2;
+
+            satellite2.position.x = Math.sin(t * 0.0006 + 1.2) * 1.7 + 1.5;
+            satellite2.position.y = Math.cos(t * 0.00075 + 1.2) * 1.0 + 0.7;
+            satellite2.position.z = Math.cos(t * 0.0005) * 0.3 + 0.3;
+            satellite2.rotation.x = t * 0.0005;
+            satellite2.rotation.z = t * 0.00038;
+
+            const lp = trail.geometry.attributes.position.array;
+            lp[0] = satellite.position.x;  lp[1] = satellite.position.y;  lp[2] = satellite.position.z;
+            lp[3] = satellite2.position.x; lp[4] = satellite2.position.y; lp[5] = satellite2.position.z;
+            trail.geometry.attributes.position.needsUpdate = true;
+            trail.material.opacity = p * 0.5;
+          }
+        }
+
+        // Scroll-driven camera: pulls in (z) and drifts right (x) as the user scrolls
+        const targetZ = 5.5 - p * 1.8;
+        const targetX = p * 1.0;
+        camera.position.z += (targetZ - camera.position.z) * 0.06;
+        camera.position.x += (targetX - camera.position.x) * 0.06;
+
+        // Scroll velocity — particles spread and primary mesh nudges up
+        const vFactor = Math.min(v * 0.05, 1.6);
+        particles.scale.setScalar(1 + vFactor * 0.35);
+        sphere.scale.setScalar(1 + vFactor * 0.06);
+        scrollVelocity *= 0.92; // decay so spread relaxes after a flick
+
+        // Mouse parallax (existing)
+        camera.position.x += (mx * 0.4 - camera.position.x) * 0.025;
+        camera.position.y += (-my * 0.25 - camera.position.y) * 0.025;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ===== Scroll progress bar =====
+      const progressBar = document.getElementById('scroll-progress-bar');
+      function updateProgress() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (progressBar) progressBar.style.width = (ratio * 100) + '%';
+      }
+
+      // ===== Hero parallax + photo opacity =====
+      const heroPhoto = document.querySelector('.hero__photo');
+      function updateParallax() {
+        if (!heroPhoto) return;
+        const y = window.scrollY;
+        const heroHeight = document.querySelector('.hero').offsetHeight;
+        const ratio = Math.min(1, y / heroHeight);
+        heroPhoto.style.transform = `translateY(${y * 0.18}px) scale(${1 - ratio * 0.04})`;
+        heroPhoto.style.opacity = 1 - ratio * 0.6;
+      }
+
+      // ===== Timeline progress line =====
+      function updateTimelines() {
+        document.querySelectorAll('[data-timeline]').forEach((timeline) => {
+          const rect = timeline.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const start = vh * 0.85;
+          const end = rect.height + rect.top - vh * 0.3;
+          let progress = (start - rect.top) / (rect.height + (vh * 0.5));
+          progress = Math.max(0, Math.min(1, progress));
+          timeline.style.setProperty('--progress', progress);
+        });
+      }
+
+      // ===== Combined scroll handler =====
+      let ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            updateProgress();
+            updateParallax();
+            updateTimelines();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // ===== Reveal observers =====
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal, .reveal-blur, .reveal-stagger').forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal, .reveal-blur, .reveal-stagger').forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // ===== Nav active section tracking =====
+      const navLinks = document.querySelectorAll('.nav__link');
+      const sections = Array.from(navLinks).map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { threshold: 0.4, rootMargin: '-100px 0px -50% 0px' });
+      sections.forEach((s) => s && navObserver.observe(s));
+
+      // ===== Mobile menu =====
+      const burger = document.getElementById('nav-burger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+      function openMobileMenu() {
+        if (!mobileMenu || !burger) return;
+        mobileMenu.classList.add('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        burger.classList.add('is-open');
+        burger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileMenu() {
+        if (!mobileMenu || !burger) return;
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        burger.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      if (burger && mobileMenu && mobileMenuClose) {
+        burger.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMobileMenu);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) closeMobileMenu();
+        });
+        // Close on resize up to desktop
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 720 && mobileMenu.classList.contains('is-open')) closeMobileMenu();
+        }, { passive: true });
+      }
+
+      // ===== Magnetic CTA buttons =====
+      document.querySelectorAll('[data-magnetic]').forEach((el) => {
+        if (prefersReducedMotion) return;
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.25;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.25;
+          el.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = '';
+        });
+      });
+
+      // ===== Count-up animation =====
+      function countUp(el) {
+        const target = parseInt(el.dataset.count, 10);
+        if (!target) return;
+        const suffix = el.dataset.countSuffix || '';
+        const duration = 1600;
+        const start = performance.now();
+        function tick(now) {
+          const elapsed = now - start;
+          const ratio = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - ratio, 3);
+          el.textContent = Math.floor(eased * target) + suffix;
+          if (ratio < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suffix;
+        }
+        requestAnimationFrame(tick);
+      }
+      const countEls = document.querySelectorAll('[data-count]');
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            countUp(entry.target);
+            countObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      countEls.forEach((el) => countObserver.observe(el));
+
+      // ===== News slider =====
+      const track = document.getElementById('news-track');
+      const prev = document.getElementById('news-prev');
+      const next = document.getElementById('news-next');
+      const slider = document.getElementById('news-slider');
+      const dotsHost = document.getElementById('news-dots');
+
+      if (track && prev && next && slider) {
+        let position = 0;
+        let autoTimer = null;
+
+        const getVisibleCount = () => {
+          const w = window.innerWidth;
+          if (w < 600) return 1;
+          if (w < 900) return 2;
+          return 3;
+        };
+        const getCardStep = () => {
+          const card = track.querySelector('.news-card');
+          if (!card) return 0;
+          const style = getComputedStyle(track);
+          const gap = parseFloat(style.gap) || 24;
+          return card.offsetWidth + gap;
+        };
+        const maxPosition = () => Math.max(0, track.children.length - getVisibleCount());
+        const totalPages = () => Math.max(1, track.children.length - getVisibleCount() + 1);
+
+        if (dotsHost) {
+          dotsHost.innerHTML = '';
+          for (let i = 0; i < totalPages(); i++) {
+            const dot = document.createElement('button');
+            dot.className = 'news__dot';
+            dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            dot.addEventListener('click', () => { position = i; update(); restartAuto(); });
+            dotsHost.appendChild(dot);
+          }
+        }
+
+        function update() {
+          track.style.transform = `translateX(${-position * getCardStep()}px)`;
+          prev.disabled = position === 0;
+          next.disabled = position >= maxPosition();
+          if (dotsHost) {
+            Array.from(dotsHost.children).forEach((d, i) =>
+              d.classList.toggle('is-active', i === position));
+          }
+        }
+
+        function go(delta) {
+          position = Math.max(0, Math.min(maxPosition(), position + delta));
+          update();
+          restartAuto();
+        }
+
+        function restartAuto() {
+          clearInterval(autoTimer);
+          autoTimer = setInterval(() => {
+            position = position >= maxPosition() ? 0 : position + 1;
+            update();
+          }, 6500);
+        }
+
+        prev.addEventListener('click', () => go(-1));
+        next.addEventListener('click', () => go(1));
+        slider.addEventListener('mouseenter', () => clearInterval(autoTimer));
+        slider.addEventListener('mouseleave', restartAuto);
+
+        // Touch swipe
+        let touchStartX = 0, touchStartPos = 0, isTouching = false;
+        slider.addEventListener('touchstart', (e) => {
+          isTouching = true;
+          touchStartX = e.touches[0].clientX;
+          touchStartPos = position;
+          clearInterval(autoTimer);
+        }, { passive: true });
+        slider.addEventListener('touchmove', (e) => {
+          if (!isTouching) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const step = getCardStep();
+          position = Math.max(0, Math.min(maxPosition(), touchStartPos - Math.round(dx / step)));
+          update();
+        }, { passive: true });
+        slider.addEventListener('touchend', () => { isTouching = false; restartAuto(); });
+
+        slider.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft')  { e.preventDefault(); go(-1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        });
+
+        window.addEventListener('resize', update);
+        update();
+        restartAuto();
+      }
+
+      // ===== Initial state =====
+      updateProgress();
+      updateParallax();
+      updateTimelines();
+    })();
+  </script>
+</body>
+</html>
